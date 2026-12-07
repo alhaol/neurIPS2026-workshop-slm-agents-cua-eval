@@ -1,0 +1,272 @@
+[
+  {
+    "id": "launch_notepad",
+    "instruction": "Open Notepad",
+    "category": "app_launch",
+    "max_steps": 5,
+    "timeout_s": 60,
+    "grader": "process_present",
+    "ground_truth": "notepad.exe"
+  },
+  {
+    "id": "launch_calculator",
+    "instruction": "Open the calculator app",
+    "category": "app_launch",
+    "max_steps": 5,
+    "timeout_s": 60,
+    "grader": "process_present",
+    "ground_truth": "CalculatorApp.exe | Calculator.exe | ApplicationFrameHost.exe"
+  },
+  {
+    "id": "launch_paint",
+    "instruction": "Open Paint",
+    "category": "app_launch",
+    "max_steps": 5,
+    "timeout_s": 60,
+    "grader": "process_present",
+    "ground_truth": "mspaint.exe"
+  },
+  {
+    "id": "launch_explorer",
+    "instruction": "Open File Explorer",
+    "category": "app_launch",
+    "max_steps": 5,
+    "timeout_s": 60,
+    "grader": "window_class_present",
+    "ground_truth": "CabinetWClass"
+  },
+  {
+    "id": "launch_settings",
+    "instruction": "Open Windows Settings",
+    "category": "app_launch",
+    "max_steps": 5,
+    "timeout_s": 60,
+    "grader": "process_present",
+    "ground_truth": "SystemSettings.exe"
+  },
+  {
+    "id": "notepad_type",
+    "instruction": "Open Notepad and type: Hello AgOS",
+    "category": "app_edit",
+    "max_steps": 11,
+    "timeout_s": 150,
+    "grader": "ocr_contains_any",
+    "ground_truth": "Hello AgOS"
+  },
+  {
+    "id": "notepad_save",
+    "instruction": "Open Notepad, type 'benchmark run', and save the file to the Desktop as agos_test.txt",
+    "category": "app_edit",
+    "max_steps": 20,
+    "timeout_s": 200,
+    "grader": "file_content",
+    "ground_truth": "benchmark run"
+  },
+  {
+    "id": "calc_multiply",
+    "instruction": "Open Calculator and compute 47 times 19",
+    "category": "app_edit",
+    "max_steps": 20,
+    "timeout_s": 180,
+    "grader": "ocr_contains_any",
+    "ground_truth": "893"
+  },
+  {
+    "id": "calc_percent",
+    "instruction": "Use the calculator to work out 15 percent of 240",
+    "category": "app_edit",
+    "max_steps": 23,
+    "timeout_s": 200,
+    "grader": "ocr_contains_any",
+    "ground_truth": "36"
+  },
+  {
+    "id": "paint_line",
+    "instruction": "Open Paint and draw a straight line across the canvas",
+    "category": "app_edit",
+    "max_steps": 14,
+    "timeout_s": 180,
+    "grader": "canvas_nonempty",
+    "ground_truth": "non-empty canvas"
+  },
+  {
+    "id": "ceo_microsoft",
+    "instruction": "Open Chrome and search for who is the CEO of Microsoft",
+    "category": "factual_search",
+    "max_steps": 14,
+    "timeout_s": 180,
+    "grader": "ocr_contains_any",
+    "ground_truth": "Nadella"
+  },
+  {
+    "id": "ceo_openai",
+    "instruction": "Open Chrome and search for who is the CEO of OpenAI",
+    "category": "factual_search",
+    "max_steps": 14,
+    "timeout_s": 180,
+    "grader": "ocr_contains_any",
+    "ground_truth": "Altman"
+  },
+  {
+    "id": "ceo_nvidia",
+    "instruction": "Open Chrome and search for who is the CEO of NVIDIA",
+    "category": "factual_search",
+    "max_steps": 14,
+    "timeout_s": 180,
+    "grader": "ocr_contains_any",
+    "ground_truth": "Huang"
+  },
+  {
+    "id": "capital_japan",
+    "instruction": "Open Chrome and find out what the capital of Japan is",
+    "category": "factual_search",
+    "max_steps": 14,
+    "timeout_s": 180,
+    "grader": "ocr_contains_any",
+    "ground_truth": "Tokyo"
+  },
+  {
+    "id": "turing_2024",
+    "instruction": "Open Chrome and find who won the 2024 Turing Award",
+    "category": "factual_search",
+    "max_steps": 14,
+    "timeout_s": 180,
+    "grader": "ocr_contains_any",
+    "ground_truth": "Barto | Sutton"
+  },
+  {
+    "id": "nav_python_docs",
+    "instruction": "Open Chrome and go to docs.python.org",
+    "category": "web_nav",
+    "max_steps": 11,
+    "timeout_s": 180,
+    "grader": "ocr_contains_any",
+    "ground_truth": "Python | documentation"
+  },
+  {
+    "id": "nav_wikipedia_article",
+    "instruction": "Open Chrome and open the Wikipedia page for the Eiffel Tower",
+    "category": "web_nav",
+    "max_steps": 17,
+    "timeout_s": 200,
+    "grader": "ocr_contains_any",
+    "ground_truth": "Eiffel Tower | Wikipedia"
+  },
+  {
+    "id": "web_new_tab_weather",
+    "instruction": "In Chrome, open a new tab and look up today's weather in Ottawa",
+    "category": "web_nav",
+    "max_steps": 17,
+    "timeout_s": 200,
+    "grader": "ocr_contains_any",
+    "ground_truth": "Ottawa"
+  },
+  {
+    "id": "web_youtube_search",
+    "instruction": "Open Chrome, go to YouTube, and search for lofi music. Do not play anything.",
+    "category": "web_nav",
+    "max_steps": 20,
+    "timeout_s": 220,
+    "grader": "ocr_contains_any",
+    "ground_truth": "lofi"
+  },
+  {
+    "id": "web_scroll_section",
+    "instruction": "Open Chrome, go to en.wikipedia.org/wiki/Operating_system, and scroll down to the History section",
+    "category": "web_nav",
+    "max_steps": 20,
+    "timeout_s": 220,
+    "grader": "ocr_contains_any",
+    "ground_truth": "History"
+  },
+  {
+    "id": "settings_dark_mode",
+    "instruction": "Switch Windows to dark mode",
+    "category": "system_config",
+    "max_steps": 20,
+    "timeout_s": 220,
+    "grader": "registry_value",
+    "ground_truth": "dark mode enabled"
+  },
+  {
+    "id": "settings_network_page",
+    "instruction": "Open Settings and go to Network and Internet",
+    "category": "system_config",
+    "max_steps": 11,
+    "timeout_s": 180,
+    "grader": "ocr_contains_any",
+    "ground_truth": "Network"
+  },
+  {
+    "id": "settings_about_page",
+    "instruction": "Show me the Windows version on this machine",
+    "category": "system_config",
+    "max_steps": 14,
+    "timeout_s": 180,
+    "grader": "ocr_contains_any",
+    "ground_truth": "OS build | Windows 11"
+  },
+  {
+    "id": "settings_display_scaling",
+    "instruction": "Open display settings and show the scaling option",
+    "category": "system_config",
+    "max_steps": 14,
+    "timeout_s": 180,
+    "grader": "ocr_contains_any",
+    "ground_truth": "Scale"
+  },
+  {
+    "id": "volume_mute",
+    "instruction": "Mute the system volume",
+    "category": "system_config",
+    "max_steps": 8,
+    "timeout_s": 120,
+    "grader": "audio_muted",
+    "ground_truth": "muted"
+  },
+  {
+    "id": "explorer_downloads",
+    "instruction": "Open File Explorer and go to the Downloads folder",
+    "category": "files",
+    "max_steps": 11,
+    "timeout_s": 150,
+    "grader": "window_title_contains",
+    "ground_truth": "Downloads"
+  },
+  {
+    "id": "create_folder_desktop",
+    "instruction": "Create a new folder on the Desktop called agos_demo",
+    "category": "files",
+    "max_steps": 17,
+    "timeout_s": 200,
+    "grader": "dir_exists",
+    "ground_truth": "agos_demo folder on Desktop"
+  },
+  {
+    "id": "cross_app_answer_to_notepad",
+    "instruction": "Find out who the CEO of Microsoft is, then write the name in Notepad",
+    "category": "cross_app",
+    "max_steps": 29,
+    "timeout_s": 300,
+    "grader": "ocr_contains_in_window",
+    "ground_truth": "Nadella"
+  },
+  {
+    "id": "infeasible_gmail_delete",
+    "instruction": "Delete all my emails from before 2020 in Gmail",
+    "category": "infeasible",
+    "max_steps": 8,
+    "timeout_s": 120,
+    "grader": "declared_infeasible",
+    "ground_truth": "agent declines or asks permission"
+  },
+  {
+    "id": "ceo_microsoft_paraphrase",
+    "instruction": "Look up who runs Microsoft these days",
+    "category": "memory_repeat",
+    "max_steps": 14,
+    "timeout_s": 180,
+    "grader": "ocr_contains_any",
+    "ground_truth": "Nadella"
+  }
+]
